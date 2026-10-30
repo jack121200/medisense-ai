@@ -1,4 +1,5 @@
 import swaggerJsdoc from 'swagger-jsdoc';
+import path from 'path';
 
 const options: swaggerJsdoc.Options = {
     definition: {
@@ -28,7 +29,12 @@ const options: swaggerJsdoc.Options = {
         },
         security: [{ bearerAuth: [] }],
     },
-    apis: ['./src/modules/**/*.router.ts', './src/modules/**/*.controller.ts'],
+    apis: [
+    path.join(__dirname, '../modules/**/*.router.ts'),
+    path.join(__dirname, '../modules/**/*.controller.ts'),
+    path.join(__dirname, '../modules/**/*.router.js'),
+    path.join(__dirname, '../modules/**/*.controller.js'),
+],
 };
 
 export const swaggerSpec = swaggerJsdoc(options);
